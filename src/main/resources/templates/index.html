@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<title>Mi carrito</title>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+
+  <h1>Mi carrito</h1>
+
+  <div class="cart-icon">
+    <i data-lucide="shopping-cart"></i>
+    <span class="cart-count"
+          th:if="${carrito != null and carrito.cantidadProductos > 0}"
+          th:text="${carrito.cantidadProductos}">
+    </span>
+  </div>
+
+</header>
+
+
+<!-- BOTON CREAR CARRITO -->
+<form action="/crear-carrito" method="post">
+  <button class="crear">
+    <i data-lucide="plus"></i>
+    Nuevo carrito
+  </button>
+</form>
+
+
+<!-- HISTORIAL (menú desplegable) -->
+<div th:if="${!historial.isEmpty()}" class="historial-wrapper">
+
+  <button class="btn-historial" onclick="toggleHistorial()">
+    <i data-lucide="clock"></i>
+    Carritos completados
+    <span class="historial-count" th:text="${historial.size()}"></span>
+    <i data-lucide="chevron-down" id="chevron"></i>
+  </button>
+
+  <div class="historial-panel" id="historialPanel">
+
+    <div th:each="c, stat : ${historial}" class="historial-card">
+
+      <div class="historial-header">
+        <span class="historial-fecha">
+          <i data-lucide="check-circle"></i>
+          <span th:text="${c.fechaCompletado}"></span>
+        </span>
+        <span class="historial-total">$<span th:text="${c.calcularTotal()}"></span></span>
+      </div>
+
+      <ul>
+        <li th:each="p : ${c.productos}">
+          <span class="producto-nombre">
+            <i th:attr="data-lucide=${p.icono}"></i>
+            <span th:text="${p.nombre}"></span>
+          </span>
+          <span>x<span th:text="${p.cantidad}"></span></span>
+          <span>$<span th:text="${p.calcularTotal()}"></span></span>
+        </li>
+      </ul>
+
+      <!-- Copiar al carrito activo -->
+      <form action="/copiar-carrito" method="post">
+        <input type="hidden" name="indice" th:value="${stat.index}">
+        <button class="btn-copiar">
+          <i data-lucide="copy"></i>
+          Copiar a nuevo carrito
+        </button>
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- TIENDAS -->
+<h2 class="sub">Tiendas</h2>
+
+<div class="lista-tiendas">
+  <a th:each="t : ${tiendas}"
+     th:href="@{'/tienda/' + ${t}}"
+     class="tienda-card">
+    <i data-lucide="store"></i>
+    <span th:text="${t.displayName}"></span>
+  </a>
+</div>
+
+
+<!-- CARRITOS ACTIVOS -->
+<div th:if="${!carritos.isEmpty()}">
+
+  <h2 class="sub">Mis carritos</h2>
+
+  <div th:each="c, stat : ${carritos}" class="carrito-card"
+       th:classappend="${stat.index == carritoActual} ? ' activo' : ''">
+
+    <div class="carrito-header">
+
+      <h3>
+        <i data-lucide="shopping-basket"></i>
+        Carrito <span th:text="${stat.index + 1}"></span>
+        <span class="badge-activo" th:if="${stat.index == carritoActual}">activo</span>
+      </h3>
+
+      <form action="/seleccionar-carrito" method="post"
+            th:if="${stat.index != carritoActual}">
+        <input type="hidden" name="indice" th:value="${stat.index}">
+        <button class="btn-seleccionar">Usar este</button>
+      </form>
+
+    </div>
+
+    <ul th:if="${!c.productos.isEmpty()}">
+      <li th:each="p : ${c.productos}">
+        <span class="producto-nombre">
+          <i th:attr="data-lucide=${p.icono}"></i>
+          <span th:text="${p.nombre}"></span>
+        </span>
+        <span>x<span th:text="${p.cantidad}"></span></span>
+        <span>$<span th:text="${p.calcularTotal()}"></span></span>
+      </li>
+    </ul>
+
+    <p th:if="${c.productos.isEmpty()}" class="carrito-vacio">Sin productos aún</p>
+
+    <div class="carrito-footer">
+
+      <p class="total">Total: $<span th:text="${c.calcularTotal()}"></span></p>
+
+      <div class="carrito-acciones">
+
+        <!-- Vaciar -->
+        <form action="/vaciar-carrito" method="post"
+              th:if="${!c.productos.isEmpty() and stat.index == carritoActual}">
+          <button class="btn-vaciar">Vaciar</button>
+        </form>
+
+        <!-- Completar -->
+        <form action="/completar-carrito" method="post"
+              th:if="${!c.productos.isEmpty()}">
+          <input type="hidden" name="indice" th:value="${stat.index}">
+          <button class="btn-completar">
+            <i data-lucide="check"></i>
+            Completar
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+  lucide.createIcons();
+
+  function toggleHistorial() {
+    const panel = document.getElementById('historialPanel');
+    const chevron = document.getElementById('chevron');
+    panel.classList.toggle('abierto');
+    chevron.classList.toggle('rotado');
+  }
+</script>
+
+</body>
+</html>

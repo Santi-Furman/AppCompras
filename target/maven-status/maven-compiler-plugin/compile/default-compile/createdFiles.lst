@@ -1,0 +1,6 @@
+com\app\tienda\model\Tienda.class
+com\app\tienda\service\ProductoService.class
+com\app\tienda\ShoppingAppApplication.class
+com\app\tienda\controller\TiendaController.class
+com\app\tienda\model\Producto.class
+com\app\tienda\model\Carrito.class

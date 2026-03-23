@@ -1,0 +1,715 @@
+/* ===== RESET ===== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:"Poppins","Inter",system-ui,sans-serif;
+background:#f5efe8;
+color:#4b3f37;
+padding:24px;
+display:flex;
+flex-direction:column;
+align-items:center;
+min-height:100vh;
+
+}
+
+
+/* ===== HEADER ===== */
+
+.app-header{
+
+width:100%;
+max-width:360px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+
+}
+
+.app-header h1{
+font-size:24px;
+font-weight:600;
+}
+
+
+/* ===== ICONO CARRITO ===== */
+
+.cart-icon{
+position:relative;
+font-size:24px;
+}
+
+.cart-count{
+
+position:absolute;
+top:-6px;
+right:-8px;
+background:#e6a48d;
+color:white;
+font-size:11px;
+padding:3px 6px;
+border-radius:20px;
+
+}
+
+
+/* ===== TITULOS ===== */
+
+.titulo{
+
+font-size:28px;
+font-weight:600;
+margin-bottom:20px;
+text-align:center;
+color:#3d312a;
+
+}
+
+.sub{
+
+margin-top:35px;
+margin-bottom:20px;
+font-weight:500;
+
+}
+
+
+/* ===== BOTON PRINCIPAL ===== */
+
+.crear{
+
+width:100%;
+max-width:320px;
+padding:14px;
+border:none;
+border-radius:30px;
+background:#d8b8a4;
+color:white;
+font-weight:500;
+font-size:15px;
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+box-shadow:
+6px 6px 12px rgba(0,0,0,0.08),
+-6px -6px 12px rgba(255,255,255,0.6);
+transition:all 0.2s ease;
+margin-bottom:25px;
+
+}
+
+.crear:hover{
+transform:translateY(-2px);
+}
+
+
+/* ===== LISTA DE TIENDAS ===== */
+
+.lista-tiendas{
+
+width:100%;
+max-width:340px;
+display:flex;
+flex-direction:column;
+gap:16px;
+margin-bottom:30px;
+
+}
+
+
+/* ===== TARJETAS DE TIENDA ===== */
+
+.tienda-card{
+
+background:#f5efe8;
+padding:18px;
+border-radius:22px;
+text-decoration:none;
+color:#4b3f37;
+font-weight:500;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+box-shadow:
+8px 8px 16px rgba(0,0,0,0.08),
+-8px -8px 16px rgba(255,255,255,0.7);
+transition:all 0.2s ease;
+
+}
+
+.tienda-card:hover{
+transform:translateY(-3px);
+}
+
+
+/* ===== TARJETAS DE CARRITO ===== */
+
+.carrito-card{
+
+background:#f5efe8;
+padding:20px;
+border-radius:24px;
+margin-top:20px;
+margin-bottom:12px;
+width:100%;
+max-width:340px;
+box-shadow:
+8px 8px 16px rgba(0,0,0,0.08),
+-8px -8px 16px rgba(255,255,255,0.7);
+
+}
+
+.carrito-card.activo{
+border: 2px solid #d8b8a4;
+}
+
+.carrito-card h3{
+display:flex;
+align-items:center;
+gap:8px;
+margin-bottom:10px;
+}
+
+.carrito-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+}
+
+.carrito-footer{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:12px;
+}
+
+.badge-activo{
+font-size:10px;
+font-weight:500;
+background:#e6a48d;
+color:white;
+padding:2px 8px;
+border-radius:20px;
+}
+
+.carrito-vacio{
+font-size:13px;
+color:#a0857a;
+padding:8px 0;
+}
+
+.aviso{
+display:flex;
+align-items:center;
+gap:8px;
+font-size:13px;
+color:#a0857a;
+background:#f5efe8;
+padding:14px 18px;
+border-radius:16px;
+margin-bottom:10px;
+max-width:340px;
+width:100%;
+box-shadow:
+4px 4px 8px rgba(0,0,0,0.06),
+-4px -4px 8px rgba(255,255,255,0.6);
+}
+
+
+/* ===== LISTAS ===== */
+
+ul{
+margin-top:10px;
+margin-bottom:10px;
+list-style:none;
+}
+
+li{
+padding:6px 0;
+font-size:14px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+}
+
+
+/* ===== NOMBRE PRODUCTO + ICONO ===== */
+
+.producto-nombre{
+display:flex;
+align-items:center;
+gap:8px;
+flex:1;
+}
+
+
+/* ===== TOTAL ===== */
+
+.total{
+margin-top:10px;
+font-weight:500;
+}
+
+
+/* ===== PRODUCTOS EN TIENDA ===== */
+
+.productos{
+display:flex;
+flex-direction:column;
+gap:16px;
+width:100%;
+max-width:340px;
+margin-top:20px;
+}
+
+.producto-card{
+background:#f5efe8;
+padding:18px;
+border-radius:22px;
+display:flex;
+flex-direction:column;
+gap:10px;
+box-shadow:
+8px 8px 16px rgba(0,0,0,0.08),
+-8px -8px 16px rgba(255,255,255,0.7);
+}
+
+.producto-info{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.producto-acciones{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+
+/* ===== BOTONES ===== */
+
+button{
+border:none;
+border-radius:30px;
+background:#e7c9b6;
+padding:10px;
+font-size:14px;
+font-weight:500;
+cursor:pointer;
+box-shadow:
+6px 6px 10px rgba(0,0,0,0.08),
+-6px -6px 10px rgba(255,255,255,0.7);
+transition:all 0.2s ease;
+}
+
+button:hover{
+transform:translateY(-2px);
+}
+
+
+/* ===== BOTON AGREGAR ===== */
+
+.agregar-btn{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+margin-top:4px;
+}
+
+
+/* ===== BOTON ELIMINAR (del carrito) ===== */
+
+.btn-eliminar{
+background:transparent;
+box-shadow:none;
+padding:4px;
+color:#c97a6a;
+}
+
+.btn-eliminar:hover{
+transform:none;
+color:#a0453a;
+}
+
+
+/* ===== BOTON ELIMINAR CATÁLOGO ===== */
+
+.btn-eliminar-catalogo{
+background:transparent;
+box-shadow:none;
+padding:4px;
+color:#b0a090;
+}
+
+.btn-eliminar-catalogo:hover{
+transform:none;
+color:#a0453a;
+}
+
+
+/* ===== BOTON VACIAR ===== */
+
+.btn-vaciar{
+font-size:12px;
+padding:6px 14px;
+background:#e8c5b5;
+color:#6b3a30;
+}
+
+
+/* ===== BOTON SELECCIONAR ===== */
+
+.btn-seleccionar{
+font-size:12px;
+padding:6px 14px;
+background:#d8e8e0;
+color:#2e5e4a;
+}
+
+
+/* ===== BOTON VOLVER ===== */
+
+.volver{
+align-self:flex-start;
+margin-bottom:20px;
+text-decoration:none;
+padding:8px 16px;
+border-radius:20px;
+background:#f5efe8;
+color:#4b3f37;
+font-size:14px;
+box-shadow:
+6px 6px 10px rgba(0,0,0,0.08),
+-6px -6px 10px rgba(255,255,255,0.7);
+}
+
+
+/* ===== ANIMACION BOTON ===== */
+
+.agregar-btn:active{
+transform:scale(0.92);
+box-shadow:
+inset 3px 3px 6px rgba(0,0,0,0.15),
+inset -3px -3px 6px rgba(255,255,255,0.7);
+}
+
+
+/* ===== HISTORIAL ===== */
+
+.historial-wrapper{
+width:100%;
+max-width:340px;
+margin-bottom:10px;
+}
+
+.btn-historial{
+width:100%;
+display:flex;
+align-items:center;
+gap:8px;
+padding:14px 18px;
+border-radius:22px;
+background:#f5efe8;
+color:#4b3f37;
+font-size:14px;
+font-weight:500;
+box-shadow:
+8px 8px 16px rgba(0,0,0,0.08),
+-8px -8px 16px rgba(255,255,255,0.7);
+}
+
+.btn-historial:hover{
+transform:none;
+}
+
+.historial-count{
+margin-left:auto;
+background:#c8a898;
+color:white;
+font-size:11px;
+padding:2px 8px;
+border-radius:20px;
+}
+
+#chevron{
+transition: transform 0.25s ease;
+}
+
+#chevron.rotado{
+transform: rotate(180deg);
+}
+
+.historial-panel{
+display:none;
+flex-direction:column;
+gap:12px;
+margin-top:10px;
+}
+
+.historial-panel.abierto{
+display:flex;
+}
+
+.historial-card{
+background:#f5efe8;
+padding:18px;
+border-radius:20px;
+box-shadow:
+6px 6px 12px rgba(0,0,0,0.07),
+-6px -6px 12px rgba(255,255,255,0.6);
+}
+
+.historial-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+}
+
+.historial-fecha{
+display:flex;
+align-items:center;
+gap:6px;
+font-size:13px;
+color:#7a6358;
+}
+
+.historial-total{
+font-weight:600;
+font-size:14px;
+color:#3d312a;
+}
+
+
+/* ===== BOTON COMPLETAR ===== */
+
+.btn-completar{
+display:flex;
+align-items:center;
+gap:6px;
+font-size:12px;
+padding:6px 14px;
+background:#c8dfc8;
+color:#2e5e2e;
+}
+
+
+/* ===== BOTON COPIAR ===== */
+
+.btn-copiar{
+display:flex;
+align-items:center;
+gap:6px;
+font-size:12px;
+padding:6px 14px;
+margin-top:12px;
+background:#d8d0e8;
+color:#3d2e5e;
+}
+
+
+/* ===== ACCIONES DEL CARRITO ===== */
+
+.carrito-acciones{
+display:flex;
+gap:8px;
+align-items:center;
+}
+
+
+/* ===== FORMULARIO AGREGAR AL CATÁLOGO ===== */
+
+.agregar-catalogo-wrapper{
+
+width:100%;
+max-width:340px;
+margin-top:30px;
+margin-bottom:30px;
+
+}
+
+.btn-toggle-form{
+
+width:100%;
+display:flex;
+align-items:center;
+gap:8px;
+padding:14px 18px;
+border-radius:22px;
+background:#f5efe8;
+color:#4b3f37;
+font-size:14px;
+font-weight:500;
+box-shadow:
+8px 8px 16px rgba(0,0,0,0.08),
+-8px -8px 16px rgba(255,255,255,0.7);
+
+}
+
+.btn-toggle-form:hover{
+transform:none;
+}
+
+#chevronForm{
+margin-left:auto;
+transition: transform 0.25s ease;
+}
+
+#chevronForm.rotado{
+transform: rotate(180deg);
+}
+
+.agregar-catalogo-form{
+
+display:none;
+flex-direction:column;
+gap:16px;
+margin-top:14px;
+padding:20px;
+background:#f5efe8;
+border-radius:20px;
+box-shadow:
+6px 6px 12px rgba(0,0,0,0.07),
+-6px -6px 12px rgba(255,255,255,0.6);
+
+}
+
+.agregar-catalogo-form.abierto{
+display:flex;
+}
+
+.campo{
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+
+.campo label{
+font-size:13px;
+font-weight:500;
+color:#6b5348;
+}
+
+.campo input[type="text"],
+.campo input[type="number"]{
+padding:10px 14px;
+border:none;
+border-radius:14px;
+background:#f5efe8;
+font-family:inherit;
+font-size:14px;
+color:#4b3f37;
+box-shadow:
+inset 3px 3px 6px rgba(0,0,0,0.08),
+inset -3px -3px 6px rgba(255,255,255,0.7);
+outline:none;
+}
+
+.campo input[type="text"]:focus,
+.campo input[type="number"]:focus{
+box-shadow:
+inset 4px 4px 8px rgba(0,0,0,0.1),
+inset -4px -4px 8px rgba(255,255,255,0.8);
+}
+
+
+/* ===== SELECTOR DE ÍCONOS ===== */
+
+.icono-grid{
+
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+
+}
+
+.icono-opcion input[type="radio"]{
+display:none;
+}
+
+.icono-btn{
+
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:3px;
+padding:8px 10px;
+border-radius:14px;
+cursor:pointer;
+background:#f5efe8;
+box-shadow:
+4px 4px 8px rgba(0,0,0,0.07),
+-4px -4px 8px rgba(255,255,255,0.7);
+transition:all 0.15s ease;
+min-width:52px;
+
+}
+
+.icono-btn small{
+font-size:9px;
+color:#a0857a;
+}
+
+.icono-btn.seleccionado{
+
+background:#d8b8a4;
+color:white;
+box-shadow:
+inset 3px 3px 6px rgba(0,0,0,0.1),
+inset -3px -3px 6px rgba(255,255,255,0.3);
+
+}
+
+.icono-btn.seleccionado small{
+color:white;
+}
+
+
+/* ===== BOTON GUARDAR ===== */
+
+.btn-guardar{
+
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:12px;
+background:#d8b8a4;
+color:white;
+font-size:14px;
+font-weight:500;
+border-radius:20px;
+box-shadow:
+6px 6px 10px rgba(0,0,0,0.08),
+-6px -6px 10px rgba(255,255,255,0.6);
+
+}
+
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width:480px){
+
+body{
+padding:20px;
+}
+
+.titulo{
+font-size:24px;
+}
+
+}

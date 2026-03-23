@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<title th:text="${tienda.displayName}">Tienda</title>
+
+</head>
+
+<body>
+
+<!-- BOTON VOLVER -->
+<a href="/" class="volver">← Volver</a>
+
+<h1 th:text="${tienda.displayName}" class="titulo"></h1>
+
+
+<!-- CARRITO ACTIVO -->
+<div th:if="${carrito != null}" class="carrito-card">
+
+  <h3>
+    <i data-lucide="shopping-basket"></i>
+    Carrito
+  </h3>
+
+  <ul th:if="${!carrito.productos.isEmpty()}">
+    <li th:each="p : ${carrito.productos}">
+
+      <span class="producto-nombre">
+        <i th:attr="data-lucide=${p.icono}"></i>
+        <span th:text="${p.nombre}"></span>
+      </span>
+
+      <span>x<span th:text="${p.cantidad}"></span></span>
+      <span>$<span th:text="${p.calcularTotal()}"></span></span>
+
+      <form action="/eliminar" method="post">
+        <input type="hidden" name="nombre" th:value="${p.nombre}">
+        <input type="hidden" name="tienda" th:value="${tienda}">
+        <button class="btn-eliminar"><i data-lucide="trash-2"></i></button>
+      </form>
+
+    </li>
+  </ul>
+
+  <p th:if="${carrito.productos.isEmpty()}" class="carrito-vacio">Sin productos aún</p>
+  <p class="total">Total: $<span th:text="${carrito.calcularTotal()}"></span></p>
+
+</div>
+
+<p th:if="${carrito == null}" class="aviso">
+  <i data-lucide="info"></i>
+  Creá un carrito desde la pantalla principal para agregar productos.
+</p>
+
+
+<!-- PRODUCTOS DEL CATÁLOGO -->
+<h2 class="sub">Productos</h2>
+
+<div class="productos">
+
+  <div class="producto-card" th:each="p : ${productos}">
+
+    <div class="producto-info">
+      <i th:attr="data-lucide=${p.icono}"></i>
+      <h3 th:text="${p.nombre}"></h3>
+    </div>
+
+    <p>$<span th:text="${p.precio}"></span></p>
+
+    <div class="producto-acciones">
+
+      <form action="/agregar" method="post" th:if="${carrito != null}">
+        <input type="hidden" name="nombre" th:value="${p.nombre}">
+        <input type="hidden" name="tienda" th:value="${tienda}">
+        <button class="agregar-btn">
+          <i data-lucide="plus"></i>
+          Agregar
+        </button>
+      </form>
+
+      <form action="/catalogo/eliminar" method="post"
+            onsubmit="return confirm('¿Eliminar ' + this.dataset.nombre + ' del catálogo?')"
+            th:attr="data-nombre=${p.nombre}">
+        <input type="hidden" name="nombre" th:value="${p.nombre}">
+        <input type="hidden" name="tienda" th:value="${tienda}">
+        <button class="btn-eliminar-catalogo" title="Quitar del catálogo">
+          <i data-lucide="x"></i>
+        </button>
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- AGREGAR PRODUCTO AL CATÁLOGO -->
+<div class="agregar-catalogo-wrapper">
+
+  <button class="btn-toggle-form" onclick="toggleForm()">
+    <i data-lucide="plus-circle"></i>
+    Agregar producto al catálogo
+    <i data-lucide="chevron-down" id="chevronForm"></i>
+  </button>
+
+  <div class="agregar-catalogo-form" id="formNuevoProducto">
+
+    <form action="/catalogo/agregar" method="post">
+
+      <input type="hidden" name="tienda" th:value="${tienda}">
+
+      <div class="campo">
+        <label>Nombre</label>
+        <input type="text" name="nombre" placeholder="Ej: Manteca" required>
+      </div>
+
+      <div class="campo">
+        <label>Precio</label>
+        <input type="number" name="precio" placeholder="Ej: 150" min="0" step="0.01" required>
+      </div>
+
+      <div class="campo">
+        <label>Ícono</label>
+        <div class="icono-grid">
+          <label th:each="ic : ${iconos}" class="icono-opcion">
+            <input type="radio" name="icono" th:value="${ic}" required>
+            <span class="icono-btn">
+              <i th:attr="data-lucide=${ic}"></i>
+              <small th:text="${ic}"></small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-guardar">
+        <i data-lucide="check"></i>
+        Guardar producto
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<script>
+  lucide.createIcons();
+
+  function toggleForm() {
+    const form = document.getElementById('formNuevoProducto');
+    const chevron = document.getElementById('chevronForm');
+    form.classList.toggle('abierto');
+    chevron.classList.toggle('rotado');
+  }
+
+  // Resaltar ícono seleccionado
+  document.addEventListener('change', function(e) {
+    if (e.target.name === 'icono') {
+      document.querySelectorAll('.icono-opcion input').forEach(r => {
+        r.closest('.icono-opcion').querySelector('.icono-btn').classList.remove('seleccionado');
+      });
+      e.target.closest('.icono-opcion').querySelector('.icono-btn').classList.add('seleccionado');
+    }
+  });
+</script>
+
+</body>
+</html>
